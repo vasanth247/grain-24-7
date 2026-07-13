@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Batch Grading Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Batch Quality & Grading 🏆</h1>
+        <p>Comprehensive report for your submitted samples</p>
+    </header>
+
+    <div class="result-card" style="width: 85%;">
+        <div class="grade-banner">
+            Overall Batch Grade: <br> {{ grade }}
+        </div>
+        
+        <p style="font-size: 18px; color: #555; font-weight: 600;">Detailed analysis of your uploaded samples:</p>
+
+        <div class="bulk-grid">
+            {% for res in results %}
+                <div class="bulk-item">
+                    <img src="{{ '/' + res.path }}" alt="Sample Image">
+                    <h4 style="margin: 15px 0 5px 0; color: #333;">Sample {{ loop.index }}</h4>
+                    {% if 'abnormal' in res.prediction %}
+                        <p style="color: #c62828; font-weight: bold; margin: 0;">❌ {{ res.prediction.replace('_', ' ').title() }}</p>
+                    {% else %}
+                        <p style="color: #2e7d32; font-weight: bold; margin: 0;">✅ {{ res.prediction.replace('_', ' ').title() }}</p>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+
+        <br><br>
+        <a href="/bulk_check" class="btn">Test Another Batch</a>
+        <a href="/" class="btn btn-green">Return to Home</a>
+    </div>
+</body>
+</html>

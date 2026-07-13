@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register - Farmers Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="auth-card" style="border-top-color: #2e7d32;">
+        <h2 style="color: #2e7d32; margin-bottom: 5px;">Create Account 🌱</h2>
+        <p style="color: #666; font-size: 14px; margin-bottom: 25px;">Join our agricultural community</p>
+        
+        <form action="/register" method="post">
+            <input type="text" name="fullname" class="auth-input" placeholder="Full Name" required>
+            <input type="email" name="email" class="auth-input" placeholder="Email Address" required>
+            <input type="password" name="password" class="auth-input" placeholder="Password" required>
+            <br><br>
+            <button type="submit" class="btn btn-green" style="width: 95%;">Register</button>
+        </form>
+        
+        <p style="margin-top: 25px; font-size: 14px;">
+            Already have an account? <br>
+            <a href="/" style="color: #2e7d32; text-decoration: none; font-weight: bold;">Login here</a>
+        </p>
+    </div>
+</body>
+</html>

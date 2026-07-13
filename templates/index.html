@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Farmers Grain Quality Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <audio autoplay loop>
+        <source src="https://cdn.pixabay.com/audio/2022/05/27/audio_1808fbf07a.mp3" type="audio/mpeg">
+    </audio>
+
+    <header>
+        <h1>Welcome to Farmers Portal 🌱</h1>
+        <p>Empowering Agriculture with AI Technology</p>
+    </header>
+
+    <div class="story-section">
+        <h2>Farmers: The Backbone of Our Nation</h2>
+        <img src="https://images.unsplash.com/photo-1589923188900-85dae523342b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Farmer Story">
+        <p style="font-size: 18px; line-height: 1.8; color: #555;">
+            "A world without farmers is a world without food." Farmers are the true backbone of our nation. 
+            The hardships they endure and the sweat they shed are what bring food to our plates every single day. 
+            🌾
+        </p>
+    </div>
+
+    <div class="upload-section">
+        <h2>Single Grain Quality Check-up</h2>
+        <p>Upload an image of your grain to check its health status and receive expert recommendations.</p>
+        <form action="/upload" method="post" enctype="multipart/form-data">
+            <input type="file" name="file" accept="image/*" required style="margin-bottom: 25px;">
+            <br>
+            <button type="submit" class="btn btn-green">Check Quality</button>
+        </form>
+        <br>
+        <hr style="border: 0; height: 1px; background: #ddd; margin: 30px 0;">
+        <h3>Want to check multiple samples?</h3>
+        <p style="color: #666; font-size: 14px;">Upload up to 4 images to get an overall batch grade.</p>
+        <a href="/bulk_check" class="btn">Go to Batch Quality Check</a>
+    </div>
+</body>
+</html>

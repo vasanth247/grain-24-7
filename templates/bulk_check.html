@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Batch Quality Checkup</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Batch Quality Checkup 🌾</h1>
+        <p>Analyze multiple crop samples simultaneously</p>
+    </header>
+
+    <div class="upload-section">
+        <h2>Upload Images for Batch Grading</h2>
+        <p>Select multiple images (up to 4) to determine the overall quality and receive a final grade for your batch.</p>
+        
+        <form action="/bulk_check" method="post" enctype="multipart/form-data">
+            <input type="file" name="files" accept="image/*" multiple required style="margin-bottom: 25px;">
+            <br>
+            <button type="submit" class="btn btn-green">Analyze & Grade Batch</button>
+        </form>
+        <br>
+        <a href="/" class="btn" style="background: linear-gradient(45deg, #757575, #424242);">Return to Home</a>
+    </div>
+</body>
+</html>
